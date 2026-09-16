@@ -1,0 +1,669 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */; };
+		E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128D305AD135002ADEB7 /* MemoryItemRepository.swift */; };
+		E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128F305AD14E002ADEB7 /* SwiftDataMemoryItemRepository.swift */; };
+		E6EC1296305AD436002ADEB7 /* CaptureMemoryUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1295305AD434002ADEB7 /* CaptureMemoryUseCase.swift */; };
+		E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC129B305AD4C4002ADEB7 /* CaptureViewModel.swift */; };
+		E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12A0305AD53C002ADEB7 /* CaptureView.swift */; };
+		E6EC12A5305AD6E9002ADEB7 /* MemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12A4305AD6E7002ADEB7 /* MemoryView.swift */; };
+		E6EC12A8305AD732002ADEB7 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12A7305AD72F002ADEB7 /* HomeView.swift */; };
+		E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AC305AD767002ADEB7 /* ProfileView.swift */; };
+		E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E6EC1266305ACE03002ADEB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6EC124E305ACE01002ADEB7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E6EC1255305ACE01002ADEB7;
+			remoteInfo = "P-RAM";
+		};
+		E6EC1270305ACE03002ADEB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6EC124E305ACE01002ADEB7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E6EC1255305ACE01002ADEB7;
+			remoteInfo = "P-RAM";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		E6EC1256305ACE01002ADEB7 /* P-RAM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "P-RAM.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6EC1265305ACE03002ADEB7 /* P-RAMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6EC126F305ACE03002ADEB7 /* P-RAMUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryItem.swift; sourceTree = "<group>"; };
+		E6EC128D305AD135002ADEB7 /* MemoryItemRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryItemRepository.swift; sourceTree = "<group>"; };
+		E6EC128F305AD14E002ADEB7 /* SwiftDataMemoryItemRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataMemoryItemRepository.swift; sourceTree = "<group>"; };
+		E6EC1295305AD434002ADEB7 /* CaptureMemoryUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureMemoryUseCase.swift; sourceTree = "<group>"; };
+		E6EC129B305AD4C4002ADEB7 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
+		E6EC12A0305AD53C002ADEB7 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
+		E6EC12A4305AD6E7002ADEB7 /* MemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryView.swift; sourceTree = "<group>"; };
+		E6EC12A7305AD72F002ADEB7 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E6EC12AC305AD767002ADEB7 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureContainerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E6EC1258305ACE01002ADEB7 /* P-RAM */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "P-RAM";
+			sourceTree = "<group>";
+		};
+		E6EC1268305ACE03002ADEB7 /* P-RAMTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "P-RAMTests";
+			sourceTree = "<group>";
+		};
+		E6EC1272305ACE03002ADEB7 /* P-RAMUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "P-RAMUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E6EC1253305ACE01002ADEB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		E6EC1262305ACE03002ADEB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		E6EC126C305ACE03002ADEB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E6EC124D305ACE01002ADEB7 = {
+			isa = PBXGroup;
+			children = (
+				E6EC129A305AD4BB002ADEB7 /* Features */,
+				E6EC1280305ACE3B002ADEB7 /* Core */,
+				E6EC1268305ACE03002ADEB7 /* P-RAMTests */,
+				E6EC1272305ACE03002ADEB7 /* P-RAMUITests */,
+				E6EC1257305ACE01002ADEB7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E6EC1257305ACE01002ADEB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC1256305ACE01002ADEB7 /* P-RAM.app */,
+				E6EC1265305ACE03002ADEB7 /* P-RAMTests.xctest */,
+				E6EC126F305ACE03002ADEB7 /* P-RAMUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E6EC1280305ACE3B002ADEB7 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC1294305AD42A002ADEB7 /* UseCases */,
+				E6EC128C305AD11A002ADEB7 /* Repositories */,
+				E6EC1281305ACE4A002ADEB7 /* Models */,
+				E6EC1258305ACE01002ADEB7 /* P-RAM */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E6EC1281305ACE4A002ADEB7 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E6EC128C305AD11A002ADEB7 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC128F305AD14E002ADEB7 /* SwiftDataMemoryItemRepository.swift */,
+				E6EC128D305AD135002ADEB7 /* MemoryItemRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		E6EC1294305AD42A002ADEB7 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC1295305AD434002ADEB7 /* CaptureMemoryUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		E6EC129A305AD4BB002ADEB7 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC12AB305AD754002ADEB7 /* Profile */,
+				E6EC12A6305AD727002ADEB7 /* Home */,
+				E6EC12A3305AD6DC002ADEB7 /* Memory */,
+				E6EC129C305AD4C8002ADEB7 /* Capture */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		E6EC129C305AD4C8002ADEB7 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */,
+				E6EC12A0305AD53C002ADEB7 /* CaptureView.swift */,
+				E6EC129B305AD4C4002ADEB7 /* CaptureViewModel.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		E6EC12A3305AD6DC002ADEB7 /* Memory */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC12A4305AD6E7002ADEB7 /* MemoryView.swift */,
+			);
+			path = Memory;
+			sourceTree = "<group>";
+		};
+		E6EC12A6305AD727002ADEB7 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC12A7305AD72F002ADEB7 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		E6EC12AB305AD754002ADEB7 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC12AC305AD767002ADEB7 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E6EC1255305ACE01002ADEB7 /* P-RAM */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6EC1277305ACE03002ADEB7 /* Build configuration list for PBXNativeTarget "P-RAM" */;
+			buildPhases = (
+				E6EC1252305ACE01002ADEB7 /* Sources */,
+				E6EC1253305ACE01002ADEB7 /* Frameworks */,
+				E6EC1254305ACE01002ADEB7 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				E6EC1258305ACE01002ADEB7 /* P-RAM */,
+			);
+			name = "P-RAM";
+			productName = "P-RAM";
+			productReference = E6EC1256305ACE01002ADEB7 /* P-RAM.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E6EC1264305ACE03002ADEB7 /* P-RAMTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6EC127A305ACE03002ADEB7 /* Build configuration list for PBXNativeTarget "P-RAMTests" */;
+			buildPhases = (
+				E6EC1261305ACE03002ADEB7 /* Sources */,
+				E6EC1262305ACE03002ADEB7 /* Frameworks */,
+				E6EC1263305ACE03002ADEB7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E6EC1267305ACE03002ADEB7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E6EC1268305ACE03002ADEB7 /* P-RAMTests */,
+			);
+			name = "P-RAMTests";
+			productName = "P-RAMTests";
+			productReference = E6EC1265305ACE03002ADEB7 /* P-RAMTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E6EC126E305ACE03002ADEB7 /* P-RAMUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6EC127D305ACE03002ADEB7 /* Build configuration list for PBXNativeTarget "P-RAMUITests" */;
+			buildPhases = (
+				E6EC126B305ACE03002ADEB7 /* Sources */,
+				E6EC126C305ACE03002ADEB7 /* Frameworks */,
+				E6EC126D305ACE03002ADEB7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E6EC1271305ACE03002ADEB7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E6EC1272305ACE03002ADEB7 /* P-RAMUITests */,
+			);
+			name = "P-RAMUITests";
+			productName = "P-RAMUITests";
+			productReference = E6EC126F305ACE03002ADEB7 /* P-RAMUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E6EC124E305ACE01002ADEB7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					E6EC1255305ACE01002ADEB7 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					E6EC1264305ACE03002ADEB7 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = E6EC1255305ACE01002ADEB7;
+					};
+					E6EC126E305ACE03002ADEB7 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = E6EC1255305ACE01002ADEB7;
+					};
+				};
+			};
+			buildConfigurationList = E6EC1251305ACE01002ADEB7 /* Build configuration list for PBXProject "P-RAM" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E6EC124D305ACE01002ADEB7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E6EC1257305ACE01002ADEB7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E6EC1255305ACE01002ADEB7 /* P-RAM */,
+				E6EC1264305ACE03002ADEB7 /* P-RAMTests */,
+				E6EC126E305ACE03002ADEB7 /* P-RAMUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E6EC1254305ACE01002ADEB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		E6EC1263305ACE03002ADEB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		E6EC126D305ACE03002ADEB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E6EC1252305ACE01002ADEB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				E6EC12A5305AD6E9002ADEB7 /* MemoryView.swift in Sources */,
+				E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */,
+				E6EC1296305AD436002ADEB7 /* CaptureMemoryUseCase.swift in Sources */,
+				E6EC12A8305AD732002ADEB7 /* HomeView.swift in Sources */,
+				E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */,
+				E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */,
+				E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */,
+				E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */,
+				E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */,
+				E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */,
+			);
+		};
+		E6EC1261305ACE03002ADEB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		E6EC126B305ACE03002ADEB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E6EC1267305ACE03002ADEB7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E6EC1255305ACE01002ADEB7 /* P-RAM */;
+			targetProxy = E6EC1266305ACE03002ADEB7 /* PBXContainerItemProxy */;
+		};
+		E6EC1271305ACE03002ADEB7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E6EC1255305ACE01002ADEB7 /* P-RAM */;
+			targetProxy = E6EC1270305ACE03002ADEB7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E6EC1275305ACE03002ADEB7 /* Debug configuration for PBXProject "P-RAM" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E6EC1276305ACE03002ADEB7 /* Release configuration for PBXProject "P-RAM" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E6EC1278305ACE03002ADEB7 /* Debug configuration for PBXNativeTarget "P-RAM" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAM";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E6EC1279305ACE03002ADEB7 /* Release configuration for PBXNativeTarget "P-RAM" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAM";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E6EC127B305ACE03002ADEB7 /* Debug configuration for PBXNativeTarget "P-RAMTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAMTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/P-RAM.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/P-RAM";
+			};
+			name = Debug;
+		};
+		E6EC127C305ACE03002ADEB7 /* Release configuration for PBXNativeTarget "P-RAMTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAMTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/P-RAM.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/P-RAM";
+			};
+			name = Release;
+		};
+		E6EC127E305ACE03002ADEB7 /* Debug configuration for PBXNativeTarget "P-RAMUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAMUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "P-RAM";
+			};
+			name = Debug;
+		};
+		E6EC127F305ACE03002ADEB7 /* Release configuration for PBXNativeTarget "P-RAMUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5H5ZXHKYZ9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAMUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "P-RAM";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E6EC1251305ACE01002ADEB7 /* Build configuration list for PBXProject "P-RAM" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6EC1275305ACE03002ADEB7 /* Debug configuration for PBXProject "P-RAM" */,
+				E6EC1276305ACE03002ADEB7 /* Release configuration for PBXProject "P-RAM" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		E6EC1277305ACE03002ADEB7 /* Build configuration list for PBXNativeTarget "P-RAM" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6EC1278305ACE03002ADEB7 /* Debug configuration for PBXNativeTarget "P-RAM" */,
+				E6EC1279305ACE03002ADEB7 /* Release configuration for PBXNativeTarget "P-RAM" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		E6EC127A305ACE03002ADEB7 /* Build configuration list for PBXNativeTarget "P-RAMTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6EC127B305ACE03002ADEB7 /* Debug configuration for PBXNativeTarget "P-RAMTests" */,
+				E6EC127C305ACE03002ADEB7 /* Release configuration for PBXNativeTarget "P-RAMTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		E6EC127D305ACE03002ADEB7 /* Build configuration list for PBXNativeTarget "P-RAMUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6EC127E305ACE03002ADEB7 /* Debug configuration for PBXNativeTarget "P-RAMUITests" */,
+				E6EC127F305ACE03002ADEB7 /* Release configuration for PBXNativeTarget "P-RAMUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E6EC124E305ACE01002ADEB7 /* Project object */;
+	validationLevel = 1;
+}
