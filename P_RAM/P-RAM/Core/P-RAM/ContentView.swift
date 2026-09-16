@@ -5,10 +5,9 @@
 //  Created by Zehra Arslan on 16.09.2026.
 //
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(AppDependencies.self) private var dependencies
 
     var body: some View {
         TabView {
@@ -28,12 +27,4 @@ struct ContentView: View {
                 }
         }
     }
-}
-
-#Preview {
-    ContentView()
-        .modelContainer(
-            for: MemoryItem.self,
-            inMemory: true
-        )
 }

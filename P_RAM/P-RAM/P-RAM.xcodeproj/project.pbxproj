@@ -17,6 +17,7 @@
 		E6EC12A8305AD732002ADEB7 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12A7305AD72F002ADEB7 /* HomeView.swift */; };
 		E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AC305AD767002ADEB7 /* ProfileView.swift */; };
 		E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */; };
+		E6EC12D2305ADADE002ADEB7 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,6 +51,7 @@
 		E6EC12A7305AD72F002ADEB7 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		E6EC12AC305AD767002ADEB7 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureContainerView.swift; sourceTree = "<group>"; };
+		E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -113,6 +115,7 @@
 		E6EC1280305ACE3B002ADEB7 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				E6EC12D0305ADAD2002ADEB7 /* Dependencies */,
 				E6EC1294305AD42A002ADEB7 /* UseCases */,
 				E6EC128C305AD11A002ADEB7 /* Repositories */,
 				E6EC1281305ACE4A002ADEB7 /* Models */,
@@ -189,6 +192,14 @@
 				E6EC12AC305AD767002ADEB7 /* ProfileView.swift */,
 			);
 			path = Profile;
+			sourceTree = "<group>";
+		};
+		E6EC12D0305ADAD2002ADEB7 /* Dependencies */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */,
+			);
+			path = Dependencies;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -328,6 +339,7 @@
 				E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */,
 				E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */,
 				E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */,
+				E6EC12D2305ADADE002ADEB7 /* AppDependencies.swift in Sources */,
 				E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */,
 				E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */,
 			);

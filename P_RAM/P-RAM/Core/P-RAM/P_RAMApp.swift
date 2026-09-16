@@ -4,7 +4,6 @@
 //
 //  Created by Zehra Arslan on 16.09.2026.
 //
-
 import SwiftUI
 import SwiftData
 
@@ -33,6 +32,11 @@ struct P_RAMApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(
+                    AppDependencies(
+                        modelContext: sharedModelContainer.mainContext
+                    )
+                )
         }
         .modelContainer(sharedModelContainer)
     }
