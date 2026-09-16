@@ -18,6 +18,7 @@
 		E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AC305AD767002ADEB7 /* ProfileView.swift */; };
 		E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */; };
 		E6EC12D2305ADADE002ADEB7 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */; };
+		E6EC12F6305ADE94002ADEB7 /* MemoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12F5305ADE93002ADEB7 /* MemoryDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +53,7 @@
 		E6EC12AC305AD767002ADEB7 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureContainerView.swift; sourceTree = "<group>"; };
 		E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
+		E6EC12F5305ADE93002ADEB7 /* MemoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -173,6 +175,7 @@
 		E6EC12A3305AD6DC002ADEB7 /* Memory */ = {
 			isa = PBXGroup;
 			children = (
+				E6EC12F5305ADE93002ADEB7 /* MemoryDetailView.swift */,
 				E6EC12A4305AD6E7002ADEB7 /* MemoryView.swift */,
 			);
 			path = Memory;
@@ -335,6 +338,7 @@
 				E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */,
 				E6EC1296305AD436002ADEB7 /* CaptureMemoryUseCase.swift in Sources */,
 				E6EC12A8305AD732002ADEB7 /* HomeView.swift in Sources */,
+				E6EC12F6305ADE94002ADEB7 /* MemoryDetailView.swift in Sources */,
 				E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */,
 				E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */,
 				E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */,

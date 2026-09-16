@@ -1,0 +1,61 @@
+//
+//  MemoryDetailView.swift
+//  P-RAM
+//
+//  Created by Zehra Arslan on 16.09.2026.
+//
+import SwiftUI
+
+struct MemoryDetailView: View {
+    let item: MemoryItem
+
+    var body: some View {
+        Form {
+            Section("Memory") {
+                Text(item.title)
+                    .font(.headline)
+
+                LabeledContent("Type", value: item.type.displayName)
+                LabeledContent("Status", value: item.status.displayName)
+                LabeledContent(
+                    "Created",
+                    value: item.createdAt.formatted(
+                        date: .abbreviated,
+                        time: .shortened
+                    )
+                )
+            }
+
+            Section("Original input") {
+                Text(item.rawInput)
+            }
+        }
+        .navigationTitle("Details")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private extension MemoryItemStatus {
+    var displayName: String {
+        switch self {
+        case .active:
+            return "Active"
+        case .completed:
+            return "Completed"
+        case .archived:
+            return "Archived"
+        }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        MemoryDetailView(
+            item: MemoryItem(
+                rawInput: "20 Eylül'de diferansiyel sınavım var.",
+                title: "Diferansiyel sınavı",
+                type: .reminder
+            )
+        )
+    }
+}

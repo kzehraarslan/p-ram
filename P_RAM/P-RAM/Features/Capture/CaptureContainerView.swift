@@ -14,7 +14,10 @@ struct CaptureContainerView: View {
         NavigationStack {
             CaptureView(
                 viewModel: CaptureViewModel(
-                    useCase: dependencies.captureMemoryUseCase
+                    useCase: dependencies.captureMemoryUseCase,
+                    onCaptureSuccess: {
+                        dismiss()
+                    }
                 )
             )
             .toolbar {

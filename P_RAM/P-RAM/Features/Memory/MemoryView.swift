@@ -16,32 +16,65 @@ struct MemoryView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            Group {
                 if items.isEmpty {
                     ContentUnavailableView(
-                        "Henüz bir şey yok",
+                        "Henüz bir şey bırakmadın",
                         systemImage: "tray",
-                        description: Text("Aklında kalmasını istediğin bir şeyi bırak.")
+                        description: Text(
+                            "Aklında kalmasını istediğin bir şeyi uygulamaya bırak."
+                        )
                     )
                 } else {
-                    ForEach(items) { item in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(item.title)
-                                .font(.headline)
-
-                            Text(item.type.rawValue.capitalized)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-
-                            Text(item.createdAt, style: .date)
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                    List(items) { item in
+                        NavigationLink {
+                            MemoryDetailView(item: item)
+                        } label: {
+                            MemoryItemRow(item: item)
                         }
-                        .padding(.vertical, 4)
                     }
+                    .listStyle(.plain)
                 }
             }
             .navigationTitle("Memory")
+        }
+    }
+}
+
+private struct MemoryItemRow: View {
+    let item: MemoryItem
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(item.title)
+                .font(.headline)
+
+            HStack(spacing: 8) {
+                Text(item.type.displayName)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Text("•")
+                    .foregroundStyle(.tertiary)
+
+                Text(item.createdAt, style: .date)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 6)
+    }
+}
+
+extension MemoryItemType {
+    var displayName: String {
+        switch self {
+        case .reminder:
+            return "Reminder"
+        case .task:
+            return "Task"
+        case .list:
+            return "List"
         }
     }
 }

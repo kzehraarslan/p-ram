@@ -13,13 +13,20 @@ final class CaptureViewModel {
     var errorMessage: String?
 
     private let useCase: CaptureMemoryUseCase
+    private let onCaptureSuccess: () -> Void
 
-    init(useCase: CaptureMemoryUseCase) {
+    init(
+        useCase: CaptureMemoryUseCase,
+        onCaptureSuccess: @escaping () -> Void
+    ) {
         self.useCase = useCase
+        self.onCaptureSuccess = onCaptureSuccess
     }
 
     func capture() {
-        let trimmedInput = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedInput = inputText.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
 
         guard !trimmedInput.isEmpty else {
             return
@@ -34,6 +41,7 @@ final class CaptureViewModel {
 
             inputText = ""
             errorMessage = nil
+            onCaptureSuccess()
         } catch {
             errorMessage = error.localizedDescription
         }
