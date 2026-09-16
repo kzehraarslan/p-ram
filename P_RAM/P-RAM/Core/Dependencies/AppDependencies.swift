@@ -4,6 +4,7 @@
 //
 //  Created by Zehra Arslan on 16.09.2026.
 //
+import Foundation
 import SwiftData
 import Observation
 
@@ -20,9 +21,15 @@ final class AppDependencies {
         )
 
         self.repository = repository
+
         self.captureMemoryUseCase = CaptureMemoryUseCase(
             repository: repository
         )
-        self.aiService = MockAIService()
+
+        self.aiService = RemoteAIService(
+            endpoint: URL(
+                string: "http://192.168.1.131:8000/v1/interpret"
+            )!
+        )
     }
 }
