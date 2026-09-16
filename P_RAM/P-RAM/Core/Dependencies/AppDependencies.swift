@@ -12,6 +12,7 @@ import Observation
 final class AppDependencies {
     let repository: MemoryItemRepository
     let captureMemoryUseCase: CaptureMemoryUseCase
+    let aiService: AIService
 
     init(modelContext: ModelContext) {
         let repository = SwiftDataMemoryItemRepository(
@@ -22,5 +23,6 @@ final class AppDependencies {
         self.captureMemoryUseCase = CaptureMemoryUseCase(
             repository: repository
         )
+        self.aiService = MockAIService()
     }
 }

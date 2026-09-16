@@ -15,6 +15,19 @@ struct CaptureView: View {
 
     var body: some View {
         VStack(spacing: 24) {
+            if let interpretation = viewModel.interpretation {
+                confirmationView(interpretation)
+            } else {
+                inputView
+            }
+
+            Spacer()
+        }
+        .padding()
+    }
+
+    private var inputView: some View {
+        VStack(spacing: 24) {
             HStack {
                 Text("Aklında ne var?")
                     .font(.largeTitle)
@@ -31,14 +44,27 @@ struct CaptureView: View {
             .textFieldStyle(.roundedBorder)
             .lineLimit(5...10)
 
-            Button("Bırak") {
-                viewModel.capture()
+            Button {
+                Task {
+                    await viewModel.interpret()
+                }
+            } label: {
+                if viewModel.isInterpreting {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                } else {
+                    Text("Bırak")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                }
             }
             .buttonStyle(.borderedProminent)
             .disabled(
                 viewModel.inputText
                     .trimmingCharacters(in: .whitespacesAndNewlines)
-                    .isEmpty
+                    .isEmpty || viewModel.isInterpreting
             )
 
             if let errorMessage = viewModel.errorMessage {
@@ -46,9 +72,44 @@ struct CaptureView: View {
                     .foregroundStyle(.red)
                     .font(.caption)
             }
-
-            Spacer()
         }
-        .padding()
+    }
+
+    private func confirmationView(
+        _ interpretation: MemoryInterpretation
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Text("Seni şöyle anladım:")
+                .font(.title2)
+                .fontWeight(.semibold)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text(interpretation.title)
+                    .font(.title3)
+                    .fontWeight(.medium)
+
+                Text(interpretation.type.displayName)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                if !interpretation.listItems.isEmpty {
+                    ForEach(interpretation.listItems, id: \.self) { item in
+                        Label(item, systemImage: "checkmark")
+                    }
+                }
+            }
+
+            HStack(spacing: 12) {
+                Button("Düzenle") {
+                    viewModel.editInterpretation()
+                }
+                .buttonStyle(.bordered)
+
+                Button("Onayla") {
+                    viewModel.confirmInterpretation()
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
     }
 }

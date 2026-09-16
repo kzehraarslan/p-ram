@@ -7,23 +7,29 @@
 import Foundation
 import Observation
 
+@MainActor
 @Observable
 final class CaptureViewModel {
     var inputText = ""
     var errorMessage: String?
+    var interpretation: MemoryInterpretation?
+    var isInterpreting = false
 
     private let useCase: CaptureMemoryUseCase
+    private let aiService: AIService
     private let onCaptureSuccess: () -> Void
 
     init(
         useCase: CaptureMemoryUseCase,
+        aiService: AIService,
         onCaptureSuccess: @escaping () -> Void
     ) {
         self.useCase = useCase
+        self.aiService = aiService
         self.onCaptureSuccess = onCaptureSuccess
     }
 
-    func capture() {
+    func interpret() async {
         let trimmedInput = inputText.trimmingCharacters(
             in: .whitespacesAndNewlines
         )
@@ -32,19 +38,42 @@ final class CaptureViewModel {
             return
         }
 
+        isInterpreting = true
+        errorMessage = nil
+
+        do {
+            interpretation = try await aiService.interpret(trimmedInput)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isInterpreting = false
+    }
+
+    func confirmInterpretation() {
+        guard let interpretation else {
+            return
+        }
+
         do {
             try useCase.execute(
-                rawInput: trimmedInput,
-                title: trimmedInput,
-                type: .task
+                rawInput: inputText,
+                title: interpretation.title,
+                type: interpretation.type
             )
 
             inputText = ""
+            self.interpretation = nil
             errorMessage = nil
+
             onCaptureSuccess()
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    func editInterpretation() {
+        interpretation = nil
     }
 }
 

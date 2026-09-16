@@ -19,6 +19,11 @@
 		E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */; };
 		E6EC12D2305ADADE002ADEB7 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */; };
 		E6EC12F6305ADE94002ADEB7 /* MemoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC12F5305ADE93002ADEB7 /* MemoryDetailView.swift */; };
+		E6EC130A305ADFE9002ADEB7 /* MemoryInterpretation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1309305ADFE7002ADEB7 /* MemoryInterpretation.swift */; };
+		E6EC130C305AE006002ADEB7 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC130B305AE002002ADEB7 /* AIService.swift */; };
+		E6EC130F305AE014002ADEB7 /* MockAIService.swift in Resources */ = {isa = PBXBuildFile; fileRef = E6EC130E305AE014002ADEB7 /* MockAIService.swift */; };
+		E6EC1310305AE146002ADEB7 /* MockAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC130E305AE014002ADEB7 /* MockAIService.swift */; };
+		E6EC1322305AE245002ADEB7 /* AIInterpretationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1321305AE243002ADEB7 /* AIInterpretationResponse.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,6 +59,10 @@
 		E6EC12AE305AD7EB002ADEB7 /* CaptureContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureContainerView.swift; sourceTree = "<group>"; };
 		E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
 		E6EC12F5305ADE93002ADEB7 /* MemoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryDetailView.swift; sourceTree = "<group>"; };
+		E6EC1309305ADFE7002ADEB7 /* MemoryInterpretation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryInterpretation.swift; sourceTree = "<group>"; };
+		E6EC130B305AE002002ADEB7 /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+		E6EC130E305AE014002ADEB7 /* MockAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAIService.swift; sourceTree = "<group>"; };
+		E6EC1321305AE243002ADEB7 /* AIInterpretationResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIInterpretationResponse.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -117,6 +126,7 @@
 		E6EC1280305ACE3B002ADEB7 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				E6EC1308305ADFDA002ADEB7 /* AI */,
 				E6EC12D0305ADAD2002ADEB7 /* Dependencies */,
 				E6EC1294305AD42A002ADEB7 /* UseCases */,
 				E6EC128C305AD11A002ADEB7 /* Repositories */,
@@ -203,6 +213,17 @@
 				E6EC12D1305ADADC002ADEB7 /* AppDependencies.swift */,
 			);
 			path = Dependencies;
+			sourceTree = "<group>";
+		};
+		E6EC1308305ADFDA002ADEB7 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				E6EC1321305AE243002ADEB7 /* AIInterpretationResponse.swift */,
+				E6EC130E305AE014002ADEB7 /* MockAIService.swift */,
+				E6EC130B305AE002002ADEB7 /* AIService.swift */,
+				E6EC1309305ADFE7002ADEB7 /* MemoryInterpretation.swift */,
+			);
+			path = AI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -316,6 +337,7 @@
 		E6EC1254305ACE01002ADEB7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				E6EC130F305AE014002ADEB7 /* MockAIService.swift in Resources */,
 			);
 		};
 		E6EC1263305ACE03002ADEB7 /* Resources */ = {
@@ -334,16 +356,20 @@
 		E6EC1252305ACE01002ADEB7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				E6EC1310305AE146002ADEB7 /* MockAIService.swift in Sources */,
 				E6EC12A5305AD6E9002ADEB7 /* MemoryView.swift in Sources */,
 				E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */,
 				E6EC1296305AD436002ADEB7 /* CaptureMemoryUseCase.swift in Sources */,
 				E6EC12A8305AD732002ADEB7 /* HomeView.swift in Sources */,
 				E6EC12F6305ADE94002ADEB7 /* MemoryDetailView.swift in Sources */,
+				E6EC130C305AE006002ADEB7 /* AIService.swift in Sources */,
 				E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */,
 				E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */,
 				E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */,
 				E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */,
 				E6EC12D2305ADADE002ADEB7 /* AppDependencies.swift in Sources */,
+				E6EC1322305AE245002ADEB7 /* AIInterpretationResponse.swift in Sources */,
+				E6EC130A305ADFE9002ADEB7 /* MemoryInterpretation.swift in Sources */,
 				E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */,
 				E6EC12AF305AD7EE002ADEB7 /* CaptureContainerView.swift in Sources */,
 			);

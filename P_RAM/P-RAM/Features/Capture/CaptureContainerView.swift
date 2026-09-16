@@ -15,6 +15,7 @@ struct CaptureContainerView: View {
             CaptureView(
                 viewModel: CaptureViewModel(
                     useCase: dependencies.captureMemoryUseCase,
+                    aiService: dependencies.aiService,
                     onCaptureSuccess: {
                         dismiss()
                     }
