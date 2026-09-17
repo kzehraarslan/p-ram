@@ -7,24 +7,27 @@
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(AppDependencies.self) private var dependencies
+    @State private var selectedTab = 0
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             HomeView()
                 .tabItem {
                     Label("Home", systemImage: "house")
                 }
+                .tag(0)
 
             MemoryView()
                 .tabItem {
                     Label("Memory", systemImage: "tray.full")
                 }
+                .tag(1)
 
             ProfileView()
                 .tabItem {
                     Label("Profile", systemImage: "person")
                 }
+                .tag(2)
         }
     }
 }

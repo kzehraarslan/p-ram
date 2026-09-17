@@ -3,7 +3,7 @@
 //  P-RAM
 //
 //  Created by Zehra Arslan on 16.09.2026.
-//
+
 import SwiftUI
 
 struct CaptureView: View {
@@ -64,7 +64,8 @@ struct CaptureView: View {
             .disabled(
                 viewModel.inputText
                     .trimmingCharacters(in: .whitespacesAndNewlines)
-                    .isEmpty || viewModel.isInterpreting
+                    .isEmpty
+                    || viewModel.isInterpreting
             )
 
             if let errorMessage = viewModel.errorMessage {
@@ -92,9 +93,48 @@ struct CaptureView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
 
+                if let deadline = interpretation.deadline {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Son tarih")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+
+                        Text(
+                            deadline.formatted(
+                                date: .abbreviated,
+                                time: .omitted
+                            )
+                        )
+                        .font(.subheadline)
+                    }
+                }
+
+                if let strategy = interpretation.reminderStrategy,
+                   !strategy.offsetsInDays.isEmpty {
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Hatırlatma")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+
+                        Text(
+                            strategy.offsetsInDays
+                                .map { "\($0) gün önce" }
+                                .joined(separator: ", ")
+                        )
+                        .font(.subheadline)
+                    }
+                }
+
                 if !interpretation.listItems.isEmpty {
-                    ForEach(interpretation.listItems, id: \.self) { item in
-                        Label(item, systemImage: "checkmark")
+                    ForEach(
+                        interpretation.listItems,
+                        id: \.self
+                    ) { item in
+                        Label(
+                            item,
+                            systemImage: "checkmark"
+                        )
                     }
                 }
             }
@@ -109,6 +149,12 @@ struct CaptureView: View {
                     viewModel.confirmInterpretation()
                 }
                 .buttonStyle(.borderedProminent)
+            }
+
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .foregroundStyle(.red)
+                    .font(.caption)
             }
         }
     }

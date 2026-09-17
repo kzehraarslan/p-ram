@@ -11,4 +11,5 @@ struct MemoryInterpretation: Sendable {
     let type: MemoryItemType
     let deadline: Date?
     let listItems: [String]
+    let reminderStrategy: ReminderStrategy?
 }

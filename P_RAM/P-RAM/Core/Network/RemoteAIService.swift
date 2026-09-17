@@ -36,16 +36,30 @@ final class RemoteAIService: AIService {
             throw AIServiceError.invalidResponse
         }
 
-        let decoded = try JSONDecoder().decode(
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+
+        let decoded = try decoder.decode(
             AIInterpretationResponse.self,
             from: data
         )
+
+        let reminderStrategy: ReminderStrategy?
+
+        if let offsets = decoded.reminderStrategy {
+            reminderStrategy = ReminderStrategy(
+                offsetsInDays: offsets
+            )
+        } else {
+            reminderStrategy = nil
+        }
 
         return MemoryInterpretation(
             title: decoded.title,
             type: decoded.type,
             deadline: decoded.deadline,
-            listItems: decoded.listItems
+            listItems: decoded.listItems,
+            reminderStrategy: reminderStrategy
         )
     }
 }

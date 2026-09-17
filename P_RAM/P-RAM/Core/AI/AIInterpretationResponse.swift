@@ -11,11 +11,13 @@ struct AIInterpretationResponse: Codable, Sendable {
     let type: MemoryItemType
     let deadline: Date?
     let listItems: [String]
+    let reminderStrategy: [Int]?
 
     enum CodingKeys: String, CodingKey {
         case title
         case type
         case deadline
         case listItems = "list_items"
+        case reminderStrategy = "reminder_strategy"
     }
 }

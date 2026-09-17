@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.date_parser import parse_deadline
+
+
 app = FastAPI(
     title="P-RAM API",
     version="0.1.0",
@@ -16,6 +19,7 @@ class InterpretResponse(BaseModel):
     type: str
     deadline: str | None
     list_items: list[str]
+    reminder_strategy: list[int] | None
 
 
 @app.get("/health")
@@ -28,16 +32,20 @@ def interpret(request: InterpretRequest):
     text = request.input.strip()
     normalized = text.lower()
 
+    deadline = parse_deadline(text)
+
     if (
         "hatırlat" in normalized
         or "sınav" in normalized
         or "randevu" in normalized
+        or deadline is not None
     ):
         return {
             "title": text,
             "type": "reminder",
-            "deadline": None,
+            "deadline": deadline,
             "list_items": [],
+            "reminder_strategy": [7, 3, 1],
         }
 
     if "," in text:
@@ -52,6 +60,7 @@ def interpret(request: InterpretRequest):
             "type": "list",
             "deadline": None,
             "list_items": items,
+            "reminder_strategy": None,
         }
 
     return {
@@ -59,4 +68,5 @@ def interpret(request: InterpretRequest):
         "type": "task",
         "deadline": None,
         "list_items": [],
+        "reminder_strategy": None,
     }

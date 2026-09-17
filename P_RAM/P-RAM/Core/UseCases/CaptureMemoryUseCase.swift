@@ -16,12 +16,16 @@ final class CaptureMemoryUseCase {
     func execute(
         rawInput: String,
         title: String,
-        type: MemoryItemType
+        type: MemoryItemType,
+        deadline: Date? = nil,
+        reminderStrategy: ReminderStrategy? = nil
     ) throws {
         let item = MemoryItem(
             rawInput: rawInput,
             title: title,
-            type: type
+            type: type,
+            deadline: deadline,
+            reminderOffsetsInDays: reminderStrategy?.offsetsInDays ?? []
         )
 
         try repository.save(item)

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E63FAAE2305AF20C00A3F048 /* ReminderStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */; };
 		E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */; };
 		E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128D305AD135002ADEB7 /* MemoryItemRepository.swift */; };
 		E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128F305AD14E002ADEB7 /* SwiftDataMemoryItemRepository.swift */; };
@@ -46,6 +47,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderStrategy.swift; sourceTree = "<group>"; };
 		E6EC1256305ACE01002ADEB7 /* P-RAM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "P-RAM.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6EC1265305ACE03002ADEB7 /* P-RAMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6EC126F305ACE03002ADEB7 /* P-RAMUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -144,6 +146,7 @@
 		E6EC1281305ACE4A002ADEB7 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */,
 				E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */,
 			);
 			path = Models;
@@ -379,6 +382,7 @@
 				E6EC130C305AE006002ADEB7 /* AIService.swift in Sources */,
 				E6EC1327305AE353002ADEB7 /* RemoteAIService.swift in Sources */,
 				E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */,
+				E63FAAE2305AF20C00A3F048 /* ReminderStrategy.swift in Sources */,
 				E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */,
 				E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */,
 				E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */,

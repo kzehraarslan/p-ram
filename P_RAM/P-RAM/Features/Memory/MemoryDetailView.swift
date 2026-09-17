@@ -15,8 +15,16 @@ struct MemoryDetailView: View {
                 Text(item.title)
                     .font(.headline)
 
-                LabeledContent("Type", value: item.type.displayName)
-                LabeledContent("Status", value: item.status.displayName)
+                LabeledContent(
+                    "Type",
+                    value: item.type.displayName
+                )
+
+                LabeledContent(
+                    "Status",
+                    value: item.status.displayName
+                )
+
                 LabeledContent(
                     "Created",
                     value: item.createdAt.formatted(
@@ -24,6 +32,31 @@ struct MemoryDetailView: View {
                         time: .shortened
                     )
                 )
+            }
+
+            if item.deadline != nil || !item.reminderOffsetsInDays.isEmpty {
+                Section("Reminder") {
+                    if let deadline = item.deadline {
+                        LabeledContent(
+                            "Deadline",
+                            value: deadline.formatted(
+                                date: .abbreviated,
+                                time: .shortened
+                            )
+                        )
+                    }
+
+                    if !item.reminderOffsetsInDays.isEmpty {
+                        let offsets = item.reminderOffsetsInDays
+                            .map { "\($0) gün önce" }
+                            .joined(separator: ", ")
+
+                        LabeledContent(
+                            "Schedule",
+                            value: offsets
+                        )
+                    }
+                }
             }
 
             Section("Original input") {
@@ -54,7 +87,9 @@ private extension MemoryItemStatus {
             item: MemoryItem(
                 rawInput: "20 Eylül'de diferansiyel sınavım var.",
                 title: "Diferansiyel sınavı",
-                type: .reminder
+                type: .reminder,
+                deadline: Date(),
+                reminderOffsetsInDays: [7, 3, 1]
             )
         )
     }

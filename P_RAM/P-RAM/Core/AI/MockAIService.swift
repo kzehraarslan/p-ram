@@ -19,7 +19,10 @@ final class MockAIService: AIService {
                 title: input,
                 type: .reminder,
                 deadline: nil,
-                listItems: []
+                listItems: [],
+                reminderStrategy: ReminderStrategy(
+                    offsetsInDays: [7, 3, 1]
+                )
             )
         }
 
@@ -35,7 +38,8 @@ final class MockAIService: AIService {
                 title: "Alınacaklar",
                 type: .list,
                 deadline: nil,
-                listItems: items
+                listItems: items,
+                reminderStrategy: nil
             )
         }
 
@@ -43,7 +47,8 @@ final class MockAIService: AIService {
             title: input,
             type: .task,
             deadline: nil,
-            listItems: []
+            listItems: [],
+            reminderStrategy: nil
         )
     }
 }
