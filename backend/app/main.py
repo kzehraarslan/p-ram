@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from app.date_parser import parse_deadline
+from app.interpretation_validator import validate_interpretation
 from app.reminder_planner import plan_reminder_strategy
 
 
@@ -46,6 +47,14 @@ def interpret(request: InterpretRequest):
             deadline=deadline,
         )
 
+        validate_interpretation(
+            title=text,
+            item_type="reminder",
+            deadline=deadline,
+            list_items=[],
+            reminder_strategy=reminder_strategy,
+        )
+
         return {
             "title": text,
             "type": "reminder",
@@ -61,6 +70,14 @@ def interpret(request: InterpretRequest):
             if item.strip()
         ]
 
+        validate_interpretation(
+            title="Alınacaklar",
+            item_type="list",
+            deadline=None,
+            list_items=items,
+            reminder_strategy=None,
+        )
+
         return {
             "title": "Alınacaklar",
             "type": "list",
@@ -68,6 +85,14 @@ def interpret(request: InterpretRequest):
             "list_items": items,
             "reminder_strategy": None,
         }
+
+    validate_interpretation(
+        title=text,
+        item_type="task",
+        deadline=None,
+        list_items=[],
+        reminder_strategy=None,
+    )
 
     return {
         "title": text,
