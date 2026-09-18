@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from app.date_parser import parse_deadline
+from app.reminder_planner import plan_reminder_strategy
 
 
 app = FastAPI(
@@ -40,12 +41,17 @@ def interpret(request: InterpretRequest):
         or "randevu" in normalized
         or deadline is not None
     ):
+        reminder_strategy = plan_reminder_strategy(
+            text=text,
+            deadline=deadline,
+        )
+
         return {
             "title": text,
             "type": "reminder",
             "deadline": deadline,
             "list_items": [],
-            "reminder_strategy": [7, 3, 1],
+            "reminder_strategy": reminder_strategy,
         }
 
     if "," in text:

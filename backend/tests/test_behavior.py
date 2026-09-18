@@ -28,7 +28,7 @@ class BehaviorContractTests(unittest.TestCase):
     def test_reminder_with_explicit_deadline(self):
         response = interpret(
             InterpretRequest(
-                input="20 Eylül'de diferansiyel sınavım var, yaklaştıkça daha sık hatırlat"
+                input="20 Aralık 2026'da diferansiyel sınavım var, yaklaştıkça daha sık hatırlat"
             )
         )
 
@@ -36,7 +36,7 @@ class BehaviorContractTests(unittest.TestCase):
         self.assertIsNotNone(response["deadline"])
         self.assertEqual(
             response["reminder_strategy"],
-            [7, 3, 1],
+            [7, 3, 1, 0],
         )
 
     def test_tomorrow_reminder(self):
