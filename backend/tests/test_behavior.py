@@ -58,6 +58,24 @@ class BehaviorContractTests(unittest.TestCase):
 
         self.assertEqual(response["type"], "reminder")
         self.assertIsNotNone(response["deadline"])
+        self.assertEqual(
+            response["reminder_strategy"],
+            [30, 14, 7, 3, 1],
+        )
+
+    def test_daily_last_week_through_interpreter(self):
+        response = interpret(
+            InterpretRequest(
+                input="20 Aralık 2026'da sınavım var, son hafta her gün hatırlat"
+            )
+        )
+
+        self.assertEqual(response["type"], "reminder")
+        self.assertIsNotNone(response["deadline"])
+        self.assertEqual(
+            response["reminder_strategy"],
+            [7, 6, 5, 4, 3, 2, 1, 0],
+        )
 
 
 if __name__ == "__main__":
