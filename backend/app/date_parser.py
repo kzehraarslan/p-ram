@@ -20,6 +20,16 @@ TURKISH_MONTHS = {
     "aralık": 12,
 }
 
+TURKISH_WEEKDAYS = {
+    "pazartesi": 0,
+    "salı": 1,
+    "çarşamba": 2,
+    "perşembe": 3,
+    "cuma": 4,
+    "cumartesi": 5,
+    "pazar": 6,
+}
+
 
 def to_utc_iso(target: date) -> str:
     return (
@@ -43,6 +53,15 @@ def add_months(source: date, months: int) -> date:
     day = min(source.day, last_day)
 
     return date(year, month, day)
+
+
+def next_weekday(source: date, target_weekday: int) -> date:
+    days_ahead = (target_weekday - source.weekday()) % 7
+
+    if days_ahead == 0:
+        days_ahead = 7
+
+    return source + timedelta(days=days_ahead)
 
 
 def parse_deadline(
@@ -90,6 +109,24 @@ def parse_deadline(
 
     if "gelecek ay" in normalized:
         return to_utc_iso(add_months(today, 1))
+
+    if "ayın son günü" in normalized:
+        last_day = calendar.monthrange(today.year, today.month)[1]
+        return to_utc_iso(
+            date(today.year, today.month, last_day)
+        )
+
+    weekday_match = re.search(
+        r"\b(?:(?:önümüzdeki|gelecek)\s+)?"
+        r"(pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)"
+        r"(?:\s+günü)?\b",
+        normalized,
+    )
+
+    if weekday_match:
+        weekday = TURKISH_WEEKDAYS[weekday_match.group(1)]
+        target = next_weekday(today, weekday)
+        return to_utc_iso(target)
 
     match = re.search(
         r"\b(\d{1,2})\s+"
