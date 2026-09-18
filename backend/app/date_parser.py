@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 
 TURKISH_MONTHS = {
@@ -56,20 +56,40 @@ def parse_deadline(
         return to_utc_iso(today)
 
     if "yarın" in normalized:
-        target = date.fromordinal(
-            today.toordinal() + 1
-        )
-        return to_utc_iso(target)
+        return to_utc_iso(today + timedelta(days=1))
 
-    relative_months_match = re.search(
+    days_match = re.search(
+        r"\b(\d+)\s*gün\s+sonra\b",
+        normalized,
+    )
+
+    if days_match:
+        days = int(days_match.group(1))
+        return to_utc_iso(today + timedelta(days=days))
+
+    weeks_match = re.search(
+        r"\b(\d+)\s*hafta\s+sonra\b",
+        normalized,
+    )
+
+    if weeks_match:
+        weeks = int(weeks_match.group(1))
+        return to_utc_iso(today + timedelta(weeks=weeks))
+
+    months_match = re.search(
         r"\b(\d+)\s*ay\s+sonra\b",
         normalized,
     )
 
-    if relative_months_match:
-        months = int(relative_months_match.group(1))
-        target = add_months(today, months)
-        return to_utc_iso(target)
+    if months_match:
+        months = int(months_match.group(1))
+        return to_utc_iso(add_months(today, months))
+
+    if "gelecek hafta" in normalized:
+        return to_utc_iso(today + timedelta(days=7))
+
+    if "gelecek ay" in normalized:
+        return to_utc_iso(add_months(today, 1))
 
     match = re.search(
         r"\b(\d{1,2})\s+"
