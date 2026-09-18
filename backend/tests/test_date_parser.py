@@ -84,6 +84,58 @@ class DateParserTests(unittest.TestCase):
             "2026-09-30T00:00:00Z",
         )
 
+    def test_today(self):
+        result = parse_deadline(
+            "bugün teslim",
+            today=date(2026, 9, 19),
+        )
+
+        self.assertEqual(
+            result,
+            "2026-09-19T00:00:00Z",
+        )
+
+    def test_tomorrow(self):
+        result = parse_deadline(
+            "yarın teslim",
+            today=date(2026, 9, 19),
+        )
+
+        self.assertEqual(
+            result,
+            "2026-09-20T00:00:00Z",
+        )
+
+    def test_invalid_calendar_date(self):
+        result = parse_deadline(
+            "32 eylül teslim",
+            today=date(2026, 9, 19),
+        )
+
+        self.assertIsNone(result)
+
+    def test_past_date_without_year_moves_to_next_year(self):
+        result = parse_deadline(
+            "10 mart teslim",
+            today=date(2026, 9, 19),
+        )
+
+        self.assertEqual(
+            result,
+            "2027-03-10T00:00:00Z",
+        )
+
+    def test_explicit_year_does_not_roll_forward(self):
+        result = parse_deadline(
+            "10 mart 2025 teslim",
+            today=date(2026, 9, 19),
+        )
+
+        self.assertEqual(
+            result,
+            "2025-03-10T00:00:00Z",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
