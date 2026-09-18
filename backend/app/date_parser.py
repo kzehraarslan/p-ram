@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import calendar
 import re
 from datetime import date, datetime, timezone
 
@@ -32,6 +33,18 @@ def to_utc_iso(target: date) -> str:
     )
 
 
+def add_months(source: date, months: int) -> date:
+    total_months = source.year * 12 + (source.month - 1) + months
+
+    year = total_months // 12
+    month = total_months % 12 + 1
+
+    last_day = calendar.monthrange(year, month)[1]
+    day = min(source.day, last_day)
+
+    return date(year, month, day)
+
+
 def parse_deadline(
     text: str,
     today: date | None = None,
@@ -46,6 +59,16 @@ def parse_deadline(
         target = date.fromordinal(
             today.toordinal() + 1
         )
+        return to_utc_iso(target)
+
+    relative_months_match = re.search(
+        r"\b(\d+)\s*ay\s+sonra\b",
+        normalized,
+    )
+
+    if relative_months_match:
+        months = int(relative_months_match.group(1))
+        target = add_months(today, months)
         return to_utc_iso(target)
 
     match = re.search(
