@@ -4,6 +4,7 @@
 //
 //  Created by Zehra Arslan on 16.09.2026.
 //
+
 import Foundation
 import SwiftData
 import Observation
@@ -11,11 +12,14 @@ import Observation
 @MainActor
 @Observable
 final class AppDependencies {
+
     let repository: MemoryItemRepository
     let captureMemoryUseCase: CaptureMemoryUseCase
     let aiService: AIService
+    let notificationScheduler: LocalNotificationScheduler
 
     init(modelContext: ModelContext) {
+
         let repository = SwiftDataMemoryItemRepository(
             modelContext: modelContext
         )
@@ -31,5 +35,8 @@ final class AppDependencies {
                 string: "http://192.168.1.165:8000/v1/interpret"
             )!
         )
+
+        self.notificationScheduler =
+            LocalNotificationScheduler()
     }
 }

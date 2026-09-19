@@ -13,6 +13,9 @@ struct MemoryDetailView: View {
     @Environment(\.modelContext)
     private var modelContext
 
+    @Environment(AppDependencies.self)
+    private var dependencies
+
     let item: MemoryItem
 
     var body: some View {
@@ -48,7 +51,6 @@ struct MemoryDetailView: View {
                 Section("Reminder") {
 
                     if let deadline = item.deadline {
-
                         LabeledContent(
                             "Deadline",
                             value: deadline.formatted(
@@ -120,6 +122,20 @@ struct MemoryDetailView: View {
 
         do {
             try modelContext.save()
+
+            switch status {
+
+            case .active:
+                Task {
+                    await dependencies.notificationScheduler
+                        .schedule(for: item)
+                }
+
+            case .completed, .archived:
+                dependencies.notificationScheduler
+                    .cancel(for: item)
+            }
+
         } catch {
             print("P-RAM STATUS UPDATE ERROR:")
             print(error)
@@ -144,9 +160,7 @@ private extension MemoryItemStatus {
 }
 
 #Preview {
-
     NavigationStack {
-
         MemoryDetailView(
             item: MemoryItem(
                 rawInput: "20 Eylül'de diferansiyel sınavım var.",

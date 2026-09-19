@@ -146,7 +146,9 @@ struct CaptureView: View {
                 .buttonStyle(.bordered)
 
                 Button("Onayla") {
-                    viewModel.confirmInterpretation()
+                    Task {
+                        await viewModel.confirmInterpretation()
+                    }
                 }
                 .buttonStyle(.borderedProminent)
             }

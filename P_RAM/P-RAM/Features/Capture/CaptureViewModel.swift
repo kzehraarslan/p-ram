@@ -19,22 +19,30 @@ final class CaptureViewModel {
 
     private let useCase: CaptureMemoryUseCase
     private let aiService: AIService
+    private let notificationScheduler:
+        LocalNotificationScheduling
     private let onCaptureSuccess: () -> Void
 
     init(
         useCase: CaptureMemoryUseCase,
         aiService: AIService,
+        notificationScheduler:
+            LocalNotificationScheduling,
         onCaptureSuccess: @escaping () -> Void
     ) {
         self.useCase = useCase
         self.aiService = aiService
+        self.notificationScheduler =
+            notificationScheduler
         self.onCaptureSuccess = onCaptureSuccess
     }
 
     func interpret() async {
-        let trimmedInput = inputText.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
+
+        let trimmedInput =
+            inputText.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            )
 
         guard !trimmedInput.isEmpty else {
             return
@@ -44,9 +52,15 @@ final class CaptureViewModel {
         errorMessage = nil
 
         do {
-            interpretation = try await aiService.interpret(trimmedInput)
+            interpretation =
+                try await aiService.interpret(
+                    trimmedInput
+                )
+
         } catch let error as AIServiceError {
+
             switch error {
+
             case .invalidRequest:
                 errorMessage =
                     "Bu isteği yorumlayamadım. Metni biraz daha açık yazmayı deneyin."
@@ -72,6 +86,7 @@ final class CaptureViewModel {
             print(error)
 
         } catch {
+
             errorMessage =
                 "Yorumlama sırasında beklenmeyen bir hata oluştu."
 
@@ -82,9 +97,12 @@ final class CaptureViewModel {
         isInterpreting = false
     }
 
-    func confirmInterpretation() {
+    func confirmInterpretation() async {
+
         guard let interpretation else {
-            print("P-RAM SAVE ERROR: No interpretation available.")
+            print(
+                "P-RAM SAVE ERROR: No interpretation available."
+            )
             return
         }
 
@@ -92,22 +110,32 @@ final class CaptureViewModel {
         print("Title: \(interpretation.title)")
         print("Type: \(interpretation.type)")
         print(
-            "Deadline: \(String(describing: interpretation.deadline))"
+            "Deadline: " +
+            "\(String(describing: interpretation.deadline))"
         )
         print(
-            "Reminder offsets: \(String(describing: interpretation.reminderStrategy?.offsetsInDays))"
+            "Reminder offsets: " +
+            "\(String(describing: interpretation.reminderStrategy?.offsetsInDays))"
         )
 
         do {
-            try useCase.execute(
+
+            let item = try useCase.execute(
                 rawInput: inputText,
                 title: interpretation.title,
                 type: interpretation.type,
                 deadline: interpretation.deadline,
-                reminderStrategy: interpretation.reminderStrategy
+                reminderStrategy:
+                    interpretation.reminderStrategy
             )
 
-            print("P-RAM: MemoryItem saved successfully.")
+            await notificationScheduler.schedule(
+                for: item
+            )
+
+            print(
+                "P-RAM: MemoryItem saved successfully."
+            )
 
             inputText = ""
             self.interpretation = nil
@@ -116,6 +144,7 @@ final class CaptureViewModel {
             onCaptureSuccess()
 
         } catch {
+
             errorMessage =
                 "Kaydetme başarısız. Lütfen tekrar deneyin."
 

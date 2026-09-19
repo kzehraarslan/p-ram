@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		E63FAAE2305AF20C00A3F048 /* ReminderStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */; };
+		E684B069305E29AF00D01E58 /* LocalNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E684B068305E29AD00D01E58 /* LocalNotificationScheduler.swift */; };
 		E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */; };
 		E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128D305AD135002ADEB7 /* MemoryItemRepository.swift */; };
 		E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128F305AD14E002ADEB7 /* SwiftDataMemoryItemRepository.swift */; };
@@ -48,6 +49,7 @@
 
 /* Begin PBXFileReference section */
 		E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderStrategy.swift; sourceTree = "<group>"; };
+		E684B068305E29AD00D01E58 /* LocalNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationScheduler.swift; sourceTree = "<group>"; };
 		E6EC1256305ACE01002ADEB7 /* P-RAM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "P-RAM.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6EC1265305ACE03002ADEB7 /* P-RAMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6EC126F305ACE03002ADEB7 /* P-RAMUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -108,6 +110,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E684B067305E299200D01E58 /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				E684B068305E29AD00D01E58 /* LocalNotificationScheduler.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
 		E6EC124D305ACE01002ADEB7 = {
 			isa = PBXGroup;
 			children = (
@@ -132,6 +142,7 @@
 		E6EC1280305ACE3B002ADEB7 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				E684B067305E299200D01E58 /* Notifications */,
 				E6EC1323305AE333002ADEB7 /* Network */,
 				E6EC1308305ADFDA002ADEB7 /* AI */,
 				E6EC12D0305ADAD2002ADEB7 /* Dependencies */,
@@ -373,6 +384,7 @@
 		E6EC1252305ACE01002ADEB7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				E684B069305E29AF00D01E58 /* LocalNotificationScheduler.swift in Sources */,
 				E6EC1310305AE146002ADEB7 /* MockAIService.swift in Sources */,
 				E6EC12A5305AD6E9002ADEB7 /* MemoryView.swift in Sources */,
 				E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */,
