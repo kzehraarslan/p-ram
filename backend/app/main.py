@@ -1,9 +1,13 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from app.interpretation_pipeline import build_interpretation_response
 from app.interpretation_validator import validate_interpretation
-from app.llm_interpreter import LLMInterpreter
+from app.llm_interpreter import (
+    LLMInterpreter,
+    LLMServiceError,
+    LLMServiceTimeout,
+)
 
 
 app = FastAPI(
@@ -32,23 +36,45 @@ def health_check():
     return {"status": "ok"}
 
 
-@app.post("/v1/interpret", response_model=InterpretResponse)
+@app.post(
+    "/v1/interpret",
+    response_model=InterpretResponse,
+)
 def interpret(request: InterpretRequest):
     text = request.input.strip()
 
-    llm_result = llm_interpreter.interpret(text)
+    if not text:
+        raise HTTPException(
+            status_code=422,
+            detail="Input cannot be empty.",
+        )
 
-    result = build_interpretation_response(
-        text=text,
-        llm_result=llm_result,
-    )
+    try:
+        llm_result = llm_interpreter.interpret(text)
 
-    validate_interpretation(
-        title=result["title"],
-        item_type=result["type"],
-        deadline=result["deadline"],
-        list_items=result["list_items"],
-        reminder_strategy=result["reminder_strategy"],
-    )
+        result = build_interpretation_response(
+            text=text,
+            llm_result=llm_result,
+        )
 
-    return result
+        validate_interpretation(
+            title=result["title"],
+            item_type=result["type"],
+            deadline=result["deadline"],
+            list_items=result["list_items"],
+            reminder_strategy=result["reminder_strategy"],
+        )
+
+        return result
+
+    except LLMServiceTimeout as exc:
+        raise HTTPException(
+            status_code=504,
+            detail="AI service timed out. Please try again.",
+        ) from exc
+
+    except LLMServiceError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="AI service is temporarily unavailable.",
+        ) from exc

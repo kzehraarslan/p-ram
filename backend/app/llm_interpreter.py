@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 from urllib import request
+from urllib.error import HTTPError, URLError
 
 from dotenv import load_dotenv
 
@@ -10,6 +12,18 @@ from app.llm_schema import LLMInterpretation
 
 
 load_dotenv()
+
+
+class LLMServiceError(RuntimeError):
+    """Base error for LLM communication failures."""
+
+
+class LLMServiceTimeout(LLMServiceError):
+    """Raised when the LLM request exceeds the configured timeout."""
+
+
+class LLMServiceInvalidResponse(LLMServiceError):
+    """Raised when the LLM response cannot be validated."""
 
 
 class LLMInterpreter:
@@ -22,6 +36,20 @@ class LLMInterpreter:
 
         if not self.model:
             raise RuntimeError("OPENAI_MODEL is not configured")
+
+        timeout_raw = os.getenv("OPENAI_TIMEOUT_SECONDS", "20")
+
+        try:
+            self.timeout = float(timeout_raw)
+        except ValueError as exc:
+            raise RuntimeError(
+                "OPENAI_TIMEOUT_SECONDS must be a valid number"
+            ) from exc
+
+        if self.timeout <= 0:
+            raise RuntimeError(
+                "OPENAI_TIMEOUT_SECONDS must be greater than zero"
+            )
 
     def interpret(self, text: str) -> LLMInterpretation:
         payload = {
@@ -114,7 +142,10 @@ class LLMInterpreter:
             },
         }
 
-        body = json.dumps(payload).encode("utf-8")
+        body = json.dumps(
+            payload,
+            ensure_ascii=False,
+        ).encode("utf-8")
 
         http_request = request.Request(
             "https://api.openai.com/v1/responses",
@@ -127,17 +158,56 @@ class LLMInterpreter:
         )
 
         try:
-            with request.urlopen(http_request, timeout=30) as response:
-                response_data = json.loads(
-                    response.read().decode("utf-8")
+            with request.urlopen(
+                http_request,
+                timeout=self.timeout,
+            ) as response:
+                raw_body = response.read().decode("utf-8")
+
+        except HTTPError as exc:
+            error_message = "OpenAI request failed"
+
+            try:
+                error_body = exc.read().decode("utf-8")
+                error_json = json.loads(error_body)
+                error_message = error_json.get(
+                    "error",
+                    {},
+                ).get(
+                    "message",
+                    error_message,
                 )
-        except Exception as exc:
-            raise RuntimeError(
-                f"OpenAI request failed: {exc}"
+            except Exception:
+                pass
+
+            raise LLMServiceError(
+                error_message
+            ) from exc
+
+        except (TimeoutError, socket.timeout) as exc:
+            raise LLMServiceTimeout(
+                "OpenAI request timed out"
+            ) from exc
+
+        except URLError as exc:
+            raise LLMServiceError(
+                f"OpenAI network error: {exc.reason}"
+            ) from exc
+
+        except OSError as exc:
+            raise LLMServiceError(
+                f"OpenAI connection error: {exc}"
+            ) from exc
+
+        try:
+            response_data = json.loads(raw_body)
+        except json.JSONDecodeError as exc:
+            raise LLMServiceInvalidResponse(
+                "OpenAI returned invalid JSON"
             ) from exc
 
         if response_data.get("error"):
-            raise RuntimeError(
+            raise LLMServiceError(
                 response_data["error"].get(
                     "message",
                     "OpenAI request failed",
@@ -159,14 +229,16 @@ class LLMInterpreter:
                 break
 
         if parsed_text is None:
-            raise RuntimeError(
+            raise LLMServiceInvalidResponse(
                 "OpenAI returned no structured output"
             )
 
         try:
             structured_data = json.loads(parsed_text)
-            return LLMInterpretation.model_validate(structured_data)
-        except Exception as exc:
-            raise RuntimeError(
+            return LLMInterpretation.model_validate(
+                structured_data
+            )
+        except (json.JSONDecodeError, ValueError, TypeError) as exc:
+            raise LLMServiceInvalidResponse(
                 f"Invalid LLM structured output: {exc}"
             ) from exc
