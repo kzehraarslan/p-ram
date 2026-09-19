@@ -4,14 +4,22 @@
 //
 //  Created by Zehra Arslan on 16.09.2026.
 //
+
 import SwiftUI
+import SwiftData
 
 struct MemoryDetailView: View {
+
+    @Environment(\.modelContext)
+    private var modelContext
+
     let item: MemoryItem
 
     var body: some View {
         Form {
+
             Section("Memory") {
+
                 Text(item.title)
                     .font(.headline)
 
@@ -34,9 +42,13 @@ struct MemoryDetailView: View {
                 )
             }
 
-            if item.deadline != nil || !item.reminderOffsetsInDays.isEmpty {
+            if item.deadline != nil
+                || !item.reminderOffsetsInDays.isEmpty {
+
                 Section("Reminder") {
+
                     if let deadline = item.deadline {
+
                         LabeledContent(
                             "Deadline",
                             value: deadline.formatted(
@@ -47,6 +59,7 @@ struct MemoryDetailView: View {
                     }
 
                     if !item.reminderOffsetsInDays.isEmpty {
+
                         let offsets = item.reminderOffsetsInDays
                             .map { "\($0) gün önce" }
                             .joined(separator: ", ")
@@ -62,19 +75,68 @@ struct MemoryDetailView: View {
             Section("Original input") {
                 Text(item.rawInput)
             }
+
+            Section("Actions") {
+
+                switch item.status {
+
+                case .active:
+
+                    Button("Tamamla") {
+                        updateStatus(.completed)
+                    }
+
+                    Button("Arşivle") {
+                        updateStatus(.archived)
+                    }
+
+                case .completed:
+
+                    Button("Arşivle") {
+                        updateStatus(.archived)
+                    }
+
+                    Button("Aktifleştir") {
+                        updateStatus(.active)
+                    }
+
+                case .archived:
+
+                    Button("Aktifleştir") {
+                        updateStatus(.active)
+                    }
+                }
+            }
         }
         .navigationTitle("Details")
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    private func updateStatus(
+        _ status: MemoryItemStatus
+    ) {
+        item.status = status
+        item.updatedAt = .now
+
+        do {
+            try modelContext.save()
+        } catch {
+            print("P-RAM STATUS UPDATE ERROR:")
+            print(error)
+        }
+    }
 }
 
 private extension MemoryItemStatus {
+
     var displayName: String {
         switch self {
         case .active:
             return "Active"
+
         case .completed:
             return "Completed"
+
         case .archived:
             return "Archived"
         }
@@ -82,7 +144,9 @@ private extension MemoryItemStatus {
 }
 
 #Preview {
+
     NavigationStack {
+
         MemoryDetailView(
             item: MemoryItem(
                 rawInput: "20 Eylül'de diferansiyel sınavım var.",
@@ -93,4 +157,8 @@ private extension MemoryItemStatus {
             )
         )
     }
+    .modelContainer(
+        for: MemoryItem.self,
+        inMemory: true
+    )
 }
