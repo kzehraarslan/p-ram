@@ -47,7 +47,16 @@ class InterpretationPipelineTests(unittest.TestCase):
         self.assertEqual(result["type"], "reminder")
         self.assertEqual(
             result["reminder_strategy"],
-            [7, 6, 5, 4, 3, 2, 1, 0],
+            [
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1,
+                0,
+            ],
         )
 
     def test_task_without_deadline_stays_task(self):
@@ -68,12 +77,73 @@ class InterpretationPipelineTests(unittest.TestCase):
         self.assertIsNone(result["deadline"])
         self.assertIsNone(result["reminder_strategy"])
 
+    def test_task_with_deadline_stays_task(self):
+        llm_result = LLMInterpretation(
+            title="Kütüphaneden kitap al",
+            type="task",
+            deadline_text="yarın",
+            list_items=[],
+            reminder_mode=None,
+        )
+
+        result = build_interpretation_response(
+            text="Yarın kütüphaneden kitap al",
+            llm_result=llm_result,
+        )
+
+        self.assertEqual(result["type"], "task")
+        self.assertIsNotNone(result["deadline"])
+        self.assertIsNone(result["reminder_strategy"])
+
+    def test_deadline_without_reminder_intent_corrects_llm_reminder(self):
+        llm_result = LLMInterpretation(
+            title="Kütüphaneden kitap al",
+            type="reminder",
+            deadline_text="yarın",
+            list_items=[],
+            reminder_mode="default",
+        )
+
+        result = build_interpretation_response(
+            text="Yarın kütüphaneden kitap al",
+            llm_result=llm_result,
+        )
+
+        self.assertEqual(result["type"], "task")
+        self.assertIsNotNone(result["deadline"])
+        self.assertIsNone(result["reminder_strategy"])
+
+    def test_explicit_reminder_intent_stays_reminder(self):
+        llm_result = LLMInterpretation(
+            title="Kütüphaneden kitap al",
+            type="reminder",
+            deadline_text="yarın",
+            list_items=[],
+            reminder_mode="default",
+        )
+
+        result = build_interpretation_response(
+            text="Yarın kütüphaneden kitap al, hatırlat",
+            llm_result=llm_result,
+        )
+
+        self.assertEqual(result["type"], "reminder")
+        self.assertIsNotNone(result["deadline"])
+        self.assertEqual(
+            result["reminder_strategy"],
+            [1],
+        )
+
     def test_list_stays_list(self):
         llm_result = LLMInterpretation(
             title="Alışveriş listesi",
             type="list",
             deadline_text=None,
-            list_items=["Süt", "Yumurta", "Kahve"],
+            list_items=[
+                "Süt",
+                "Yumurta",
+                "Kahve",
+            ],
             reminder_mode=None,
         )
 
@@ -85,8 +155,13 @@ class InterpretationPipelineTests(unittest.TestCase):
         self.assertEqual(result["type"], "list")
         self.assertEqual(
             result["list_items"],
-            ["Süt", "Yumurta", "Kahve"],
+            [
+                "Süt",
+                "Yumurta",
+                "Kahve",
+            ],
         )
+        self.assertIsNone(result["deadline"])
         self.assertIsNone(result["reminder_strategy"])
 
 

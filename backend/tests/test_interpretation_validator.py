@@ -14,6 +14,15 @@ class InterpretationValidatorTests(unittest.TestCase):
             reminder_strategy=None,
         )
 
+    def test_valid_task_with_deadline(self):
+        validate_interpretation(
+            title="Sınav",
+            item_type="task",
+            deadline="2026-12-20T00:00:00Z",
+            list_items=[],
+            reminder_strategy=None,
+        )
+
     def test_valid_list(self):
         validate_interpretation(
             title="Alınacaklar",
@@ -48,16 +57,6 @@ class InterpretationValidatorTests(unittest.TestCase):
                 title="Alınacaklar",
                 item_type="list",
                 deadline=None,
-                list_items=[],
-                reminder_strategy=None,
-            )
-
-    def test_task_cannot_have_deadline(self):
-        with self.assertRaises(ValueError):
-            validate_interpretation(
-                title="Süt al",
-                item_type="task",
-                deadline="2026-12-20T00:00:00Z",
                 list_items=[],
                 reminder_strategy=None,
             )

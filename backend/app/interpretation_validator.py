@@ -26,15 +26,23 @@ def validate_interpretation(
             raise ValueError("list cannot have a reminder strategy")
 
     if item_type == "task":
-        if deadline is not None:
-            raise ValueError("task cannot have a deadline")
-
         if reminder_strategy is not None:
             raise ValueError("task cannot have a reminder strategy")
 
+    if item_type == "reminder":
+        if deadline is None:
+            raise ValueError("reminder must have a deadline")
+
     if reminder_strategy is not None:
+        if deadline is None:
+            raise ValueError(
+                "reminder strategy requires a deadline"
+            )
+
         if any(offset < 0 for offset in reminder_strategy):
-            raise ValueError("reminder offsets cannot be negative")
+            raise ValueError(
+                "reminder offsets cannot be negative"
+            )
 
         if reminder_strategy != sorted(
             set(reminder_strategy),

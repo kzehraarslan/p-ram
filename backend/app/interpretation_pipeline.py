@@ -1,9 +1,37 @@
 from __future__ import annotations
 
+import re
+
 from app.date_parser import parse_deadline
 from app.interpretation_validator import validate_interpretation
 from app.llm_schema import LLMInterpretation
 from app.reminder_planner import plan_reminder_strategy
+
+
+def _has_explicit_reminder_intent(
+    text: str,
+    reminder_mode: str | None,
+) -> bool:
+    if reminder_mode in {
+        "progressive",
+        "occasional",
+        "daily_last_week",
+    }:
+        return True
+
+    normalized = text.lower()
+
+    reminder_patterns = [
+        r"\bhatırlat\w*\b",
+        r"\bhaber ver\b",
+        r"\buyar\w*\b",
+        r"\bunutturma\w*\b",
+    ]
+
+    return any(
+        re.search(pattern, normalized)
+        for pattern in reminder_patterns
+    )
 
 
 def build_interpretation_response(
@@ -17,22 +45,24 @@ def build_interpretation_response(
             llm_result.deadline_text,
         )
 
-    item_type = llm_result.type
+    explicit_reminder_intent = _has_explicit_reminder_intent(
+        text=text,
+        reminder_mode=llm_result.reminder_mode,
+    )
 
     if (
-        item_type == "task"
-        and (
-            deadline is not None
-            or llm_result.reminder_mode is not None
-        )
+        llm_result.type == "reminder"
+        and explicit_reminder_intent
     ):
         item_type = "reminder"
+    elif llm_result.type == "list":
+        item_type = "list"
+    else:
+        item_type = "task"
 
     list_items = llm_result.list_items
 
-    if item_type == "list":
-        reminder_strategy = None
-    elif item_type == "reminder":
+    if item_type == "reminder":
         reminder_strategy = plan_reminder_strategy(
             text=text,
             deadline=deadline,

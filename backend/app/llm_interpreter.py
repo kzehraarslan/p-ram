@@ -37,7 +37,10 @@ class LLMInterpreter:
         if not self.model:
             raise RuntimeError("OPENAI_MODEL is not configured")
 
-        timeout_raw = os.getenv("OPENAI_TIMEOUT_SECONDS", "20")
+        timeout_raw = os.getenv(
+            "OPENAI_TIMEOUT_SECONDS",
+            "20",
+        )
 
         try:
             self.timeout = float(timeout_raw)
@@ -61,21 +64,24 @@ class LLMInterpreter:
                         "Interpret the user's memory request.\n\n"
                         "Rules:\n"
                         "- Choose exactly one type: task, list, or reminder.\n"
-                        "- If the user asks to be reminded, mentions a reminder "
-                        "frequency, or asks for repeated reminders, type MUST be "
-                        "reminder.\n"
-                        "- If deadline_text is not null, type MUST be reminder "
-                        "because P-RAM currently models deadline-bearing items "
-                        "as reminders.\n"
+                        "- A deadline does NOT automatically mean reminder.\n"
+                        "- Use task when the user wants to remember or do "
+                        "something, including when a deadline is present, "
+                        "but no reminder intent is expressed.\n"
+                        "- Use reminder when the user explicitly asks to "
+                        "be reminded, or expresses a reminder frequency "
+                        "such as 'arada bir', 'yaklaştıkça daha sık', "
+                        "or 'son hafta her gün'.\n"
+                        "- Use list for multiple list items.\n"
                         "- Extract the intended title.\n"
                         "- Extract list items only for list requests.\n"
-                        "- Extract the user's natural-language deadline phrase "
-                        "into deadline_text.\n"
+                        "- Extract the user's natural-language deadline "
+                        "phrase into deadline_text.\n"
                         "- Do not calculate or convert dates.\n"
                         "- Preserve the user's temporal expression in "
                         "deadline_text.\n"
-                        "- Choose reminder_mode only when reminder intent is "
-                        "expressed.\n"
+                        "- Choose reminder_mode only when reminder intent "
+                        "is expressed.\n"
                         "- Use daily_last_week for requests such as "
                         "'son hafta her gün'.\n"
                         "- Use progressive for requests such as "
@@ -235,9 +241,11 @@ class LLMInterpreter:
 
         try:
             structured_data = json.loads(parsed_text)
+
             return LLMInterpretation.model_validate(
                 structured_data
             )
+
         except (json.JSONDecodeError, ValueError, TypeError) as exc:
             raise LLMServiceInvalidResponse(
                 f"Invalid LLM structured output: {exc}"
