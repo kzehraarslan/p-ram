@@ -32,7 +32,7 @@ final class AppDependencies {
 
         self.aiService = RemoteAIService(
             endpoint: URL(
-                string: "http://192.168.1.165:8000/v1/interpret"
+                string: "http://192.168.1.195:8000/v1/interpret"
             )!
         )
 

@@ -1,9 +1,11 @@
+//swift
 //
 //  HomeView.swift
 //  P-RAM
 //
 //  Created by Zehra Arslan on 16.09.2026.
 //
+
 import SwiftUI
 
 struct HomeView: View {
@@ -14,17 +16,17 @@ struct HomeView: View {
             VStack(spacing: 24) {
                 Spacer()
 
-                Text("Bugün ne var?")
+                Text("What's on today?")
                     .font(.largeTitle)
                     .fontWeight(.semibold)
 
-                Text("Aklındaki şeyleri buraya bırak.")
+                Text("Leave what's on your mind here.")
                     .foregroundStyle(.secondary)
 
                 Button {
                     isShowingCapture = true
                 } label: {
-                    Label("Aklında kalsın", systemImage: "plus")
+                    Label("Leave it with me", systemImage: "plus")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
@@ -34,7 +36,7 @@ struct HomeView: View {
                 Spacer()
             }
             .padding()
-            .navigationTitle("Home")
+            .navigationTitle(Text("Home"))
             .sheet(isPresented: $isShowingCapture) {
                 CaptureContainerView()
             }

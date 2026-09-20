@@ -24,7 +24,7 @@ struct CaptureContainerView: View {
             )
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Kapat") {
+                    Button("Close") {
                         dismiss()
                     }
                 }

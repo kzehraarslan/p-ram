@@ -8,6 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		E63FAAE2305AF20C00A3F048 /* ReminderStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */; };
+		E67401CB305F482500FCB3AB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E67401CA305F482500FCB3AB /* Localizable.xcstrings */; };
+		E67401CC305F482500FCB3AB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E67401CA305F482500FCB3AB /* Localizable.xcstrings */; };
+		E6740200305F4FCF00FCB3AB /* AppLanguageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67401FF305F4E6E00FCB3AB /* AppLanguageStore.swift */; };
+		E6740201305F4FE900FCB3AB /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67401FE305F4E3D00FCB3AB /* AppLanguage.swift */; };
 		E684B069305E29AF00D01E58 /* LocalNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E684B068305E29AD00D01E58 /* LocalNotificationScheduler.swift */; };
 		E6EC1283305ACE71002ADEB7 /* MemoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC1282305ACE66002ADEB7 /* MemoryItem.swift */; };
 		E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC128D305AD135002ADEB7 /* MemoryItemRepository.swift */; };
@@ -49,6 +53,9 @@
 
 /* Begin PBXFileReference section */
 		E63FAAE1305AF20800A3F048 /* ReminderStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderStrategy.swift; sourceTree = "<group>"; };
+		E67401CA305F482500FCB3AB /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		E67401FE305F4E3D00FCB3AB /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		E67401FF305F4E6E00FCB3AB /* AppLanguageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageStore.swift; sourceTree = "<group>"; };
 		E684B068305E29AD00D01E58 /* LocalNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationScheduler.swift; sourceTree = "<group>"; };
 		E6EC1256305ACE01002ADEB7 /* P-RAM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "P-RAM.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6EC1265305ACE03002ADEB7 /* P-RAMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "P-RAMTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -110,6 +117,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E67401CD305F4DE200FCB3AB /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				E67401FF305F4E6E00FCB3AB /* AppLanguageStore.swift */,
+				E67401FE305F4E3D00FCB3AB /* AppLanguage.swift */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
 		E684B067305E299200D01E58 /* Notifications */ = {
 			isa = PBXGroup;
 			children = (
@@ -121,6 +137,7 @@
 		E6EC124D305ACE01002ADEB7 = {
 			isa = PBXGroup;
 			children = (
+				E67401CA305F482500FCB3AB /* Localizable.xcstrings */,
 				E6EC129A305AD4BB002ADEB7 /* Features */,
 				E6EC1280305ACE3B002ADEB7 /* Core */,
 				E6EC1268305ACE03002ADEB7 /* P-RAMTests */,
@@ -150,6 +167,7 @@
 				E6EC128C305AD11A002ADEB7 /* Repositories */,
 				E6EC1281305ACE4A002ADEB7 /* Models */,
 				E6EC1258305ACE01002ADEB7 /* P-RAM */,
+				E67401CD305F4DE200FCB3AB /* Localization */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -346,6 +364,7 @@
 			knownRegions = (
 				en,
 				Base,
+				tr,
 			);
 			mainGroup = E6EC124D305ACE01002ADEB7;
 			minimizedProjectReferenceProxies = 1;
@@ -366,11 +385,13 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				E6EC130F305AE014002ADEB7 /* MockAIService.swift in Resources */,
+				E67401CC305F482500FCB3AB /* Localizable.xcstrings in Resources */,
 			);
 		};
 		E6EC1263305ACE03002ADEB7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				E67401CB305F482500FCB3AB /* Localizable.xcstrings in Resources */,
 			);
 		};
 		E6EC126D305ACE03002ADEB7 /* Resources */ = {
@@ -385,6 +406,7 @@
 			isa = PBXSourcesBuildPhase;
 			files = (
 				E684B069305E29AF00D01E58 /* LocalNotificationScheduler.swift in Sources */,
+				E6740201305F4FE900FCB3AB /* AppLanguage.swift in Sources */,
 				E6EC1310305AE146002ADEB7 /* MockAIService.swift in Sources */,
 				E6EC12A5305AD6E9002ADEB7 /* MemoryView.swift in Sources */,
 				E6EC1290305AD150002ADEB7 /* SwiftDataMemoryItemRepository.swift in Sources */,
@@ -395,6 +417,7 @@
 				E6EC1327305AE353002ADEB7 /* RemoteAIService.swift in Sources */,
 				E6EC128E305AD137002ADEB7 /* MemoryItemRepository.swift in Sources */,
 				E63FAAE2305AF20C00A3F048 /* ReminderStrategy.swift in Sources */,
+				E6740200305F4FCF00FCB3AB /* AppLanguageStore.swift in Sources */,
 				E6EC12A2305AD5BE002ADEB7 /* CaptureView.swift in Sources */,
 				E6EC12A1305AD5B6002ADEB7 /* CaptureViewModel.swift in Sources */,
 				E6EC12AD305AD769002ADEB7 /* ProfileView.swift in Sources */,
@@ -492,6 +515,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -549,6 +573,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -629,7 +654,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAMTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -651,7 +676,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.kzehraarslan.pram.P-RAMTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;

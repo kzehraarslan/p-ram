@@ -1,8 +1,10 @@
+//swift
 //
-//  CaptureView..swift
+//  CaptureView.swift
 //  P-RAM
 //
 //  Created by Zehra Arslan on 16.09.2026.
+//
 
 import SwiftUI
 
@@ -29,7 +31,7 @@ struct CaptureView: View {
     private var inputView: some View {
         VStack(spacing: 24) {
             HStack {
-                Text("Aklında ne var?")
+                Text("What's on your mind?")
                     .font(.largeTitle)
                     .fontWeight(.semibold)
 
@@ -37,7 +39,7 @@ struct CaptureView: View {
             }
 
             TextField(
-                "Bir şey bırak...",
+                "Leave something here...",
                 text: $viewModel.inputText,
                 axis: .vertical
             )
@@ -54,7 +56,7 @@ struct CaptureView: View {
                         .frame(maxWidth: .infinity)
                         .padding()
                 } else {
-                    Text("Bırak")
+                    Text("Leave it with me")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
@@ -79,23 +81,25 @@ struct CaptureView: View {
     private func confirmationView(
         _ interpretation: MemoryInterpretation
     ) -> some View {
-        VStack(alignment: .leading, spacing: 24) {
-            Text("Seni şöyle anladım:")
+        VStack(alignment: .leading, spacing: 20) {
+            Text("Here's how I understood you")
                 .font(.title2)
                 .fontWeight(.semibold)
 
-            VStack(alignment: .leading, spacing: 12) {
-                Text(interpretation.title)
-                    .font(.title3)
-                    .fontWeight(.medium)
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(interpretation.title)
+                        .font(.title3)
+                        .fontWeight(.semibold)
 
-                Text(interpretation.type.displayName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    Text(interpretation.type.displayName)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
 
                 if let deadline = interpretation.deadline {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Son tarih")
+                        Text("Deadline")
                             .font(.caption)
                             .foregroundStyle(.secondary)
 
@@ -105,52 +109,74 @@ struct CaptureView: View {
                                 time: .omitted
                             )
                         )
-                        .font(.subheadline)
+                        .font(.body)
                     }
                 }
 
                 if let strategy = interpretation.reminderStrategy,
                    !strategy.offsetsInDays.isEmpty {
-
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Hatırlatma")
+                        Text("Reminder")
                             .font(.caption)
                             .foregroundStyle(.secondary)
 
                         Text(
                             strategy.offsetsInDays
-                                .map { "\($0) gün önce" }
+                                .map { offset in
+                                    switch offset {
+                                    case 0:
+                                        return "Last day"
+                                    case 1:
+                                        return "1 day before"
+                                    default:
+                                        return "\(offset) days before"
+                                    }
+                                }
                                 .joined(separator: ", ")
                         )
-                        .font(.subheadline)
+                        .font(.body)
                     }
                 }
 
                 if !interpretation.listItems.isEmpty {
-                    ForEach(
-                        interpretation.listItems,
-                        id: \.self
-                    ) { item in
-                        Label(
-                            item,
-                            systemImage: "checkmark"
-                        )
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("List")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+
+                        ForEach(
+                            interpretation.listItems,
+                            id: \.self
+                        ) { item in
+                            Label(
+                                item,
+                                systemImage: "checkmark"
+                            )
+                        }
                     }
                 }
             }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.thinMaterial)
+            .clipShape(
+                RoundedRectangle(cornerRadius: 20)
+            )
 
-            HStack(spacing: 12) {
-                Button("Düzenle") {
-                    viewModel.editInterpretation()
-                }
-                .buttonStyle(.bordered)
-
-                Button("Onayla") {
+            VStack(spacing: 12) {
+                Button("Confirm") {
                     Task {
                         await viewModel.confirmInterpretation()
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .frame(maxWidth: .infinity)
+
+                Button("Edit") {
+                    viewModel.editInterpretation()
+                }
+                .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity)
             }
 
             if let errorMessage = viewModel.errorMessage {
